@@ -88,14 +88,14 @@ export default function Home() {
       )}
 
       {/* Header */}
-      <header className="flex-shrink-0 h-14 bg-white border-b border-gray-200/80 px-4 flex items-center justify-between shadow-sm">
+      <header className="flex-shrink-0 h-14 bg-white/80 border-b border-orange-100/80 px-4 flex items-center justify-between shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xs font-bold shadow-sm">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white text-xs font-bold shadow-sm">
             AI
           </div>
           <div>
-            <h1 className="text-[15px] font-semibold text-gray-900 leading-tight">{t("ui.header.title")}</h1>
-            <p className="text-[11px] text-gray-400 leading-tight">{t("ui.header.subtitle")}</p>
+            <h1 className="text-[15px] font-semibold text-stone-800 leading-tight">{t("ui.header.title")}</h1>
+            <p className="text-[11px] text-stone-400 leading-tight">{t("ui.header.subtitle")}</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
@@ -114,7 +114,7 @@ export default function Home() {
           </button>
           <button
             onClick={() => setLocale(locale === "en" ? "zh" : "en")}
-            className="text-[11px] px-2.5 py-1 rounded-md border border-gray-200 text-gray-600 font-medium hover:bg-gray-50 transition-colors"
+            className="text-[11px] px-2.5 py-1 rounded-md border border-orange-100 text-stone-600 font-medium hover:bg-cream-50/80 transition-colors"
             title={locale === "en" ? "切换到中文" : "Switch to English"}
           >
             {t("ui.header.langSwitch")}
@@ -123,13 +123,13 @@ export default function Home() {
             onClick={() => setShowManage(!showManage)}
             className={`text-xs px-3.5 py-1.5 rounded-lg font-medium transition-all ${
               showManage
-                ? "bg-indigo-50 text-indigo-600 ring-1 ring-indigo-200"
-                : "text-gray-500 hover:text-gray-700 hover:bg-gray-100"
+                ? "bg-orange-50 text-orange-600 ring-1 ring-orange-200"
+                : "text-stone-500 hover:text-stone-700 hover:bg-cream-100"
             }`}
           >
             <span className="mr-1">📚</span> {t("ui.header.kb")}
           </button>
-          <span className="flex items-center gap-1.5 text-[11px] text-gray-400">
+          <span className="flex items-center gap-1.5 text-[11px] text-stone-400">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
@@ -146,7 +146,7 @@ export default function Home() {
         </div>
 
         {showManage && (
-          <aside className="w-[380px] flex-shrink-0 border-l border-gray-200/80 bg-white shadow-[-4px_0_12px_rgba(0,0,0,0.03)]">
+          <aside className="w-[380px] flex-shrink-0 border-l border-orange-100/80 bg-white/80 shadow-[-4px_0_12px_rgba(0,0,0,0.03)]">
             <ManagePanel onClose={() => setShowManage(false)} />
           </aside>
         )}
@@ -154,7 +154,7 @@ export default function Home() {
 
       {showResetModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/45 p-4 backdrop-blur-sm"
           onClick={() => setShowResetModal(false)}
         >
           <div
@@ -162,7 +162,7 @@ export default function Home() {
             aria-modal="true"
             aria-labelledby="reset-modal-title"
             aria-describedby="reset-modal-description"
-            className="w-full max-w-md overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl"
+            className="w-full max-w-md overflow-hidden rounded-2xl border border-orange-100 bg-white/80 shadow-2xl"
             onClick={event => event.stopPropagation()}
           >
             <div className="h-1.5 bg-gradient-to-r from-red-500 via-rose-500 to-orange-400" />
@@ -174,10 +174,10 @@ export default function Home() {
                   </svg>
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 id="reset-modal-title" className="text-base font-semibold text-gray-900">
+                  <h2 id="reset-modal-title" className="text-base font-semibold text-stone-800">
                     {t("ui.header.reset")}
                   </h2>
-                  <p id="reset-modal-description" className="mt-2 text-sm leading-relaxed text-gray-500">
+                  <p id="reset-modal-description" className="mt-2 text-sm leading-relaxed text-stone-500">
                     {t("ui.header.resetConfirm")}
                   </p>
                 </div>
@@ -185,7 +185,7 @@ export default function Home() {
                   type="button"
                   aria-label={t("ui.manage.form.cancel")}
                   onClick={() => setShowResetModal(false)}
-                  className="-mr-1 -mt-1 rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+                  className="-mr-1 -mt-1 rounded-lg p-1.5 text-stone-400 transition-colors hover:bg-cream-100 hover:text-stone-600"
                 >
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m6 6 12 12M18 6 6 18" />
@@ -197,7 +197,7 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setShowResetModal(false)}
-                  className="rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50"
+                  className="rounded-lg border border-orange-100 px-4 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-cream-50/80"
                 >
                   {t("ui.manage.form.cancel")}
                 </button>

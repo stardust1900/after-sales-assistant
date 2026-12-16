@@ -41,13 +41,13 @@ interface OrderRecord {
 
 const STATUS_COLORS: Record<string, string> = {
   pending: "bg-amber-50 text-amber-600",
-  shipped: "bg-blue-50 text-blue-600",
+  shipped: "bg-orange-50 text-orange-600",
   delivered: "bg-green-50 text-green-600",
   refund_requested: "bg-rose-50 text-rose-600",
   refund_approved: "bg-rose-50 text-rose-600",
   refund_completed: "bg-rose-50 text-rose-600",
-  exchange_requested: "bg-purple-50 text-purple-600",
-  exchange_shipped: "bg-purple-50 text-purple-600",
+  exchange_requested: "bg-orange-50 text-orange-600",
+  exchange_shipped: "bg-orange-50 text-orange-600",
 };
 
 // Order ID pattern (e.g. ORD-20250520-001)
@@ -391,17 +391,17 @@ export function ManagePanel({ onClose }: { onClose: () => void }) {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <div className="h-12 flex items-center justify-between px-4 border-b border-gray-100 flex-shrink-0">
-        <span className="text-[13px] font-semibold text-gray-800">{t("ui.manage.title")}</span>
-        <button onClick={onClose} className="w-6 h-6 flex items-center justify-center rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors text-lg leading-none">&times;</button>
+      <div className="h-12 flex items-center justify-between px-4 border-b border-orange-100 flex-shrink-0">
+        <span className="text-[13px] font-semibold text-stone-800">{t("ui.manage.title")}</span>
+        <button onClick={onClose} className="w-6 h-6 flex items-center justify-center rounded-md text-stone-400 hover:text-stone-600 hover:bg-cream-100 transition-colors text-lg leading-none">&times;</button>
       </div>
 
       {/* Category filter */}
-      <div className="px-3 py-2 flex gap-1.5 border-b border-gray-50 flex-shrink-0">
+      <div className="px-3 py-2 flex gap-1.5 border-b border-orange-50 flex-shrink-0">
         <button
           onClick={() => setActiveCategory("all")}
           className={`text-[11px] px-2.5 py-1 rounded-md font-medium transition-all ${
-            activeCategory === "all" ? "bg-gray-900 text-white shadow-sm" : "text-gray-500 hover:bg-gray-100"
+            activeCategory === "all" ? "bg-stone-900 text-white shadow-sm" : "text-stone-500 hover:bg-cream-100"
           }`}
         >{t("ui.manage.tabAll")}</button>
         {CATEGORIES.map(cat => (
@@ -409,17 +409,17 @@ export function ManagePanel({ onClose }: { onClose: () => void }) {
             key={cat.value}
             onClick={() => setActiveCategory(cat.value)}
             className={`text-[11px] px-2.5 py-1 rounded-md font-medium transition-all ${
-              activeCategory === cat.value ? "bg-gray-900 text-white shadow-sm" : "text-gray-500 hover:bg-gray-100"
+              activeCategory === cat.value ? "bg-stone-900 text-white shadow-sm" : "text-stone-500 hover:bg-cream-100"
             }`}
           >{cat.icon} {cat.label}</button>
         ))}
       </div>
 
       {/* Actions bar */}
-      <div className="px-3 py-2.5 flex items-center gap-2 border-b border-gray-50 flex-shrink-0">
+      <div className="px-3 py-2.5 flex items-center gap-2 border-b border-orange-50 flex-shrink-0">
         <button
           onClick={() => fileInputRef.current?.click()}
-          className="text-[11px] h-7 px-2.5 rounded-md bg-gray-900 text-white font-medium hover:bg-gray-800 transition-colors"
+          className="text-[11px] h-7 px-2.5 rounded-md bg-stone-900 text-white font-medium hover:bg-stone-800 transition-colors"
         >{t("ui.manage.btn.upload")}</button>
         <button
           onClick={() => {
@@ -428,39 +428,39 @@ export function ManagePanel({ onClose }: { onClose: () => void }) {
             }
             setShowAddForm(!showAddForm);
           }}
-          className="text-[11px] h-7 px-2.5 rounded-md border border-gray-200 text-gray-700 font-medium hover:bg-gray-50 transition-colors"
+          className="text-[11px] h-7 px-2.5 rounded-md border border-orange-100 text-stone-700 font-medium hover:bg-cream-50/80 transition-colors"
         >{t("ui.manage.btn.addManual")}</button>
         <button
           onClick={handleSeedDemo}
           disabled={!!demoProgress}
-          className="text-[11px] h-7 px-2.5 rounded-md bg-indigo-50 text-indigo-600 font-medium hover:bg-indigo-100 border border-indigo-200 disabled:opacity-50 transition-colors ml-auto"
+          className="text-[11px] h-7 px-2.5 rounded-md bg-orange-50 text-orange-600 font-medium hover:bg-orange-100 border border-orange-200 disabled:opacity-50 transition-colors ml-auto"
         >{t("ui.manage.btn.importDemo")}</button>
         <input ref={fileInputRef} type="file" className="hidden" accept=".txt,.md,.pdf,.docx,.doc,.xlsx,.xls,.csv,.json" onChange={handleFileUpload} />
       </div>
 
       {/* Demo import progress */}
       {(demoProgress || demoCurrentDoc) && (
-        <div className="px-3 py-2.5 bg-indigo-50 border-b border-indigo-100 flex-shrink-0 space-y-2">
+        <div className="px-3 py-2.5 bg-orange-50 border-b border-orange-100 flex-shrink-0 space-y-2">
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 border-2 border-indigo-400 border-t-transparent rounded-full animate-spin flex-shrink-0" />
-            <span className="text-[11px] text-indigo-700 font-medium flex-1 truncate">{demoProgress}</span>
+            <div className="w-3 h-3 border-2 border-orange-400 border-t-transparent rounded-full animate-spin flex-shrink-0" />
+            <span className="text-[11px] text-orange-700 font-medium flex-1 truncate">{demoProgress}</span>
             {demoTotal > 0 && (
-              <span className="text-[10px] text-indigo-400 flex-shrink-0">{demoImportedCount}/{demoTotal}</span>
+              <span className="text-[10px] text-orange-400 flex-shrink-0">{demoImportedCount}/{demoTotal}</span>
             )}
           </div>
           {demoTotal > 0 && (
-            <div className="h-1 bg-indigo-100 rounded-full overflow-hidden">
+            <div className="h-1 bg-orange-100 rounded-full overflow-hidden">
               <div
-                className="h-full bg-indigo-500 rounded-full transition-all duration-300"
+                className="h-full bg-orange-500 rounded-full transition-all duration-300"
                 style={{ width: `${(demoImportedCount / demoTotal) * 100}%` }}
               />
             </div>
           )}
           {demoCurrentDoc && (
-            <div className="flex items-center gap-2 py-1 px-2 bg-white rounded-md border border-indigo-100">
+            <div className="flex items-center gap-2 py-1 px-2 bg-white/80 rounded-md border border-orange-100">
               <span className="text-[11px] flex-shrink-0">{CATEGORIES.find(c => c.value === demoCurrentDoc.category)?.icon || "📄"}</span>
-              <span className="text-[11px] text-gray-700 truncate flex-1">{demoCurrentDoc.title}</span>
-              <span className="text-[10px] text-indigo-400 flex-shrink-0">{CATEGORIES.find(c => c.value === demoCurrentDoc.category)?.label}</span>
+              <span className="text-[11px] text-stone-700 truncate flex-1">{demoCurrentDoc.title}</span>
+              <span className="text-[10px] text-orange-400 flex-shrink-0">{CATEGORIES.find(c => c.value === demoCurrentDoc.category)?.label}</span>
             </div>
           )}
         </div>
@@ -468,15 +468,15 @@ export function ManagePanel({ onClose }: { onClose: () => void }) {
 
       {/* Upload progress */}
       {uploadProgress && (
-        <div className="px-3 py-1.5 bg-indigo-50 flex items-center gap-2 flex-shrink-0">
-          <div className="w-3 h-3 border-2 border-indigo-400 border-t-transparent rounded-full animate-spin" />
-          <span className="text-[11px] text-indigo-700">{uploadProgress}</span>
+        <div className="px-3 py-1.5 bg-orange-50 flex items-center gap-2 flex-shrink-0">
+          <div className="w-3 h-3 border-2 border-orange-400 border-t-transparent rounded-full animate-spin" />
+          <span className="text-[11px] text-orange-700">{uploadProgress}</span>
         </div>
       )}
 
       {/* Inline form */}
       {showAddForm && (
-        <div className="px-3 py-3 border-b border-gray-100 bg-gray-50/50 space-y-2 flex-shrink-0">
+        <div className="px-3 py-3 border-b border-orange-100 bg-cream-50/80/50 space-y-2 flex-shrink-0">
           <div className="flex gap-2">
             <input
               value={formTitle}
@@ -491,19 +491,19 @@ export function ManagePanel({ onClose }: { onClose: () => void }) {
                 }
               }}
               placeholder={formCategory === "order_doc" ? t("ui.manage.form.titleOrderPlaceholder") : t("ui.manage.form.titlePlaceholder")}
-              className="flex-1 text-[12px] h-8 border border-gray-200 rounded-md px-3 bg-white focus:ring-1 focus:ring-indigo-300 outline-none"
+              className="flex-1 text-[12px] h-8 border border-orange-100 rounded-md px-3 bg-white/80 focus:ring-1 focus:ring-orange-300 outline-none"
             />
             <select
               value={formCategory}
               onChange={e => { setFormCategory(e.target.value); tabCycleRef.current = 0; setFormTitle(""); setFormContent(""); }}
-              className="text-[11px] h-8 border border-gray-200 rounded-md px-2 bg-white text-gray-700 focus:ring-1 focus:ring-indigo-300 outline-none"
+              className="text-[11px] h-8 border border-orange-100 rounded-md px-2 bg-white/80 text-stone-700 focus:ring-1 focus:ring-orange-300 outline-none"
             >
               {CATEGORIES.map(c => <option key={c.value} value={c.value}>{c.icon} {c.label}</option>)}
             </select>
           </div>
           {formCategory === "order_doc" ? (
             <div className="space-y-2">
-              <p className="text-[10px] text-gray-400">{t("ui.manage.form.orderHelper")}</p>
+              <p className="text-[10px] text-stone-400">{t("ui.manage.form.orderHelper")}</p>
               <textarea
                 value={formContent}
                 onChange={e => setFormContent(e.target.value)}
@@ -518,7 +518,7 @@ export function ManagePanel({ onClose }: { onClose: () => void }) {
                 }}
                 placeholder={t("ui.manage.form.orderPlaceholder")}
                 rows={7}
-                className="w-full text-[12px] border border-gray-200 rounded-md px-3 py-2 bg-white resize-none focus:ring-1 focus:ring-indigo-300 outline-none font-mono"
+                className="w-full text-[12px] border border-orange-100 rounded-md px-3 py-2 bg-white/80 resize-none focus:ring-1 focus:ring-orange-300 outline-none font-mono"
               />
             </div>
           ) : (
@@ -527,15 +527,15 @@ export function ManagePanel({ onClose }: { onClose: () => void }) {
               onChange={e => setFormContent(e.target.value)}
               placeholder={t("ui.manage.form.contentPlaceholder")}
               rows={5}
-              className="w-full text-[12px] border border-gray-200 rounded-md px-3 py-2 bg-white resize-none focus:ring-1 focus:ring-indigo-300 outline-none"
+              className="w-full text-[12px] border border-orange-100 rounded-md px-3 py-2 bg-white/80 resize-none focus:ring-1 focus:ring-orange-300 outline-none"
             />
           )}
           <div className="flex justify-end gap-2">
-            <button onClick={() => setShowAddForm(false)} className="text-[11px] h-7 px-3 rounded-md text-gray-500 hover:bg-gray-100">{t("ui.manage.form.cancel")}</button>
+            <button onClick={() => setShowAddForm(false)} className="text-[11px] h-7 px-3 rounded-md text-stone-500 hover:bg-cream-100">{t("ui.manage.form.cancel")}</button>
             <button
               onClick={handleAddText}
               disabled={!formTitle.trim() || !formContent.trim()}
-              className="text-[11px] h-7 px-3 rounded-md bg-indigo-600 text-white font-medium hover:bg-indigo-700 disabled:opacity-40 transition-colors"
+              className="text-[11px] h-7 px-3 rounded-md bg-orange-600 text-white font-medium hover:bg-orange-700 disabled:opacity-40 transition-colors"
             >{t("ui.manage.form.save")}</button>
           </div>
         </div>
@@ -552,51 +552,51 @@ export function ManagePanel({ onClose }: { onClose: () => void }) {
           if (isLoading) {
             return (
               <div className="flex items-center justify-center py-12">
-                <div className="w-5 h-5 border-2 border-gray-300 border-t-indigo-500 rounded-full animate-spin" />
+                <div className="w-5 h-5 border-2 border-orange-200 border-t-indigo-500 rounded-full animate-spin" />
               </div>
             );
           }
           if (isEmpty) {
             return (
               <div className="text-center py-10 px-6">
-                <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-3">
+                <div className="w-12 h-12 rounded-full bg-cream-100 flex items-center justify-center mx-auto mb-3">
                   <span className="text-xl opacity-50">📄</span>
                 </div>
-                <p className="text-[13px] text-gray-500 font-medium">{t("ui.manage.empty.title")}</p>
-                <p className="text-[11px] text-gray-400 mt-1">{t("ui.manage.empty.hint")}</p>
+                <p className="text-[13px] text-stone-500 font-medium">{t("ui.manage.empty.title")}</p>
+                <p className="text-[11px] text-stone-400 mt-1">{t("ui.manage.empty.hint")}</p>
               </div>
             );
           }
           return (
-            <div className="divide-y divide-gray-50">
+            <div className="divide-y divide-orange-50">
               {/* Real orders */}
               {visibleOrders.map(order => {
                 const itemNames = order.items.map(i => i.name).join(sep);
                 const sLabel = statusLabelOf(order.status);
-                const sColor = STATUS_COLORS[order.status] || "bg-gray-100 text-gray-500";
+                const sColor = STATUS_COLORS[order.status] || "bg-cream-100 text-stone-500";
                 return (
-                  <div key={`order-${order.orderId}`} className="group px-3 py-3 hover:bg-gray-50/50 transition-colors">
+                  <div key={`order-${order.orderId}`} className="group px-3 py-3 hover:bg-cream-50/80/50 transition-colors">
                     <div className="flex items-start gap-2.5">
-                      <div className="w-7 h-7 rounded-md bg-purple-50 flex items-center justify-center text-sm flex-shrink-0 mt-0.5">
+                      <div className="w-7 h-7 rounded-md bg-orange-50 flex items-center justify-center text-sm flex-shrink-0 mt-0.5">
                         🧾
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-[12px] font-medium text-gray-900 truncate">{order.orderId}</span>
+                          <span className="text-[12px] font-medium text-stone-800 truncate">{order.orderId}</span>
                           <span className={`text-[10px] px-1.5 py-0.5 rounded flex-shrink-0 ${sColor}`}>
                             {sLabel}
                           </span>
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-purple-50 text-purple-500 flex-shrink-0">{orderTagLabel}</span>
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-orange-50 text-orange-500 flex-shrink-0">{orderTagLabel}</span>
                         </div>
-                        <p className="text-[11px] text-gray-400 mt-0.5 line-clamp-1">{itemNames}</p>
+                        <p className="text-[11px] text-stone-400 mt-0.5 line-clamp-1">{itemNames}</p>
                         <div className="flex items-center gap-1.5 mt-1.5">
                           {order.carrier && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600">{order.carrier}</span>
+                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-orange-50 text-orange-600">{order.carrier}</span>
                           )}
                           {order.trackingNumber && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-gray-50 text-gray-500 font-mono">{order.trackingNumber}</span>
+                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-cream-50/80 text-stone-500 font-mono">{order.trackingNumber}</span>
                           )}
-                          <span className="text-[10px] text-gray-300 ml-auto">¥{order.totalAmount}</span>
+                          <span className="text-[10px] text-stone-300 ml-auto">¥{order.totalAmount}</span>
                         </div>
                       </div>
                     </div>
@@ -614,52 +614,52 @@ export function ManagePanel({ onClose }: { onClose: () => void }) {
                 const sColor = detectedStatus ? STATUS_COLORS[detectedStatus] : null;
                 const description = isOrderDoc && doc.itemNames ? doc.itemNames : doc.summary;
                 return (
-                <div key={doc.docId} className="group px-3 py-3 hover:bg-gray-50/50 transition-colors">
+                <div key={doc.docId} className="group px-3 py-3 hover:bg-cream-50/80/50 transition-colors">
                   <div className="flex items-start gap-2.5">
-                    <div className={`w-7 h-7 rounded-md flex items-center justify-center text-sm flex-shrink-0 mt-0.5 ${isOrderDoc ? "bg-purple-50" : "bg-gray-100"}`}>
+                    <div className={`w-7 h-7 rounded-md flex items-center justify-center text-sm flex-shrink-0 mt-0.5 ${isOrderDoc ? "bg-orange-50" : "bg-cream-100"}`}>
                       {isOrderDoc ? "🧾" : (catMeta(doc.category)?.icon || "📄")}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-[12px] font-medium text-gray-900 truncate">{doc.filename}</span>
+                        <span className="text-[12px] font-medium text-stone-800 truncate">{doc.filename}</span>
                         {sLabel && sColor && (
                           <span className={`text-[10px] px-1.5 py-0.5 rounded flex-shrink-0 ${sColor}`}>
                             {sLabel}
                           </span>
                         )}
-                        <span className={`text-[10px] px-1.5 py-0.5 rounded flex-shrink-0 ${isOrderDoc ? "bg-purple-50 text-purple-500" : "bg-gray-100 text-gray-500"}`}>
+                        <span className={`text-[10px] px-1.5 py-0.5 rounded flex-shrink-0 ${isOrderDoc ? "bg-orange-50 text-orange-500" : "bg-cream-100 text-stone-500"}`}>
                           {catMeta(doc.category)?.label}
                         </span>
                       </div>
-                      <p className="text-[11px] text-gray-400 mt-0.5 line-clamp-1">{description}</p>
+                      <p className="text-[11px] text-stone-400 mt-0.5 line-clamp-1">{description}</p>
                       <div className="flex items-center gap-1.5 mt-1.5">
                         {isOrderDoc ? (
                           <>
                             {doc.carrier && (
-                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600">{doc.carrier}</span>
+                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-orange-50 text-orange-600">{doc.carrier}</span>
                             )}
                             {doc.trackingNumber && (
-                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-gray-50 text-gray-500 font-mono">{doc.trackingNumber}</span>
+                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-cream-50/80 text-stone-500 font-mono">{doc.trackingNumber}</span>
                             )}
                             {doc.totalAmount !== undefined ? (
-                              <span className="text-[10px] text-gray-400 ml-auto">¥{doc.totalAmount}</span>
+                              <span className="text-[10px] text-stone-400 ml-auto">¥{doc.totalAmount}</span>
                             ) : (
-                              <span className="text-[10px] text-gray-300 ml-auto">{t("ui.manage.unitChars", { n: doc.charCount })}</span>
+                              <span className="text-[10px] text-stone-300 ml-auto">{t("ui.manage.unitChars", { n: doc.charCount })}</span>
                             )}
                           </>
                         ) : (
                           <>
                             {doc.keywords?.slice(0, 3).map(kw => (
-                              <span key={kw} className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600">{kw}</span>
+                              <span key={kw} className="text-[10px] px-1.5 py-0.5 rounded bg-orange-50 text-orange-600">{kw}</span>
                             ))}
-                            <span className="text-[10px] text-gray-300 ml-auto">{t("ui.manage.unitChars", { n: doc.charCount })}</span>
+                            <span className="text-[10px] text-stone-300 ml-auto">{t("ui.manage.unitChars", { n: doc.charCount })}</span>
                           </>
                         )}
                       </div>
                     </div>
                     <button
                       onClick={() => handleViewDoc(doc.docId, doc.category, doc.filename)}
-                      className="opacity-0 group-hover:opacity-100 w-6 h-6 flex items-center justify-center rounded text-gray-400 hover:text-indigo-500 hover:bg-indigo-50 transition-all flex-shrink-0"
+                      className="opacity-0 group-hover:opacity-100 w-6 h-6 flex items-center justify-center rounded text-stone-400 hover:text-orange-500 hover:bg-orange-50 transition-all flex-shrink-0"
                       title={t("ui.manage.viewDoc")}
                     >
                       <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -669,7 +669,7 @@ export function ManagePanel({ onClose }: { onClose: () => void }) {
                     </button>
                     <button
                       onClick={() => handleDelete(doc.docId, doc.category)}
-                      className="opacity-0 group-hover:opacity-100 w-6 h-6 flex items-center justify-center rounded text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all flex-shrink-0"
+                      className="opacity-0 group-hover:opacity-100 w-6 h-6 flex items-center justify-center rounded text-stone-400 hover:text-red-500 hover:bg-red-50 transition-all flex-shrink-0"
                     >
                       <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -686,16 +686,16 @@ export function ManagePanel({ onClose }: { onClose: () => void }) {
 
       {/* Document Content Viewer */}
       {viewingDoc && (
-        <div className="absolute inset-0 bg-white z-10 flex flex-col">
-          <div className="h-12 flex items-center justify-between px-4 border-b border-gray-100 flex-shrink-0">
+        <div className="absolute inset-0 bg-white/80 z-10 flex flex-col">
+          <div className="h-12 flex items-center justify-between px-4 border-b border-orange-100 flex-shrink-0">
             <div className="flex items-center gap-2 min-w-0">
-              <button onClick={() => setViewingDoc(null)} className="w-6 h-6 flex items-center justify-center rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100 transition-colors">
+              <button onClick={() => setViewingDoc(null)} className="w-6 h-6 flex items-center justify-center rounded-md text-stone-500 hover:text-stone-700 hover:bg-cream-100 transition-colors">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
               </button>
-              <span className="text-[12px] font-medium text-gray-800 truncate">{viewingDoc.filename}</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 text-gray-500 flex-shrink-0">
+              <span className="text-[12px] font-medium text-stone-800 truncate">{viewingDoc.filename}</span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-cream-100 text-stone-500 flex-shrink-0">
                 {catMeta(viewingDoc.category)?.label}
               </span>
             </div>
@@ -703,10 +703,10 @@ export function ManagePanel({ onClose }: { onClose: () => void }) {
           <div className="flex-1 overflow-y-auto p-4">
             {loadingContent ? (
               <div className="flex items-center justify-center py-12">
-                <div className="w-5 h-5 border-2 border-gray-300 border-t-indigo-500 rounded-full animate-spin" />
+                <div className="w-5 h-5 border-2 border-orange-200 border-t-indigo-500 rounded-full animate-spin" />
               </div>
             ) : (
-              <pre className="text-[12px] text-gray-700 whitespace-pre-wrap leading-relaxed font-sans">{viewingDoc.content}</pre>
+              <pre className="text-[12px] text-stone-700 whitespace-pre-wrap leading-relaxed font-sans">{viewingDoc.content}</pre>
             )}
           </div>
         </div>

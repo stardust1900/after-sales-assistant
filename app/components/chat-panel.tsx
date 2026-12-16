@@ -287,10 +287,10 @@ export function ChatPanel() {
         {messages.map((msg, i) => (
           <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
             {msg.role !== "user" && (
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0 mr-2.5 mt-0.5 shadow-sm">AI</div>
+              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0 mr-2.5 mt-0.5 shadow-sm">AI</div>
             )}
             <div className={`max-w-[75%] ${msg.role === "user"
-              ? "bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-2xl rounded-br-sm px-4 py-2.5 shadow-sm"
+              ? "bg-gradient-to-br from-orange-500 to-orange-600 text-white rounded-2xl rounded-br-sm px-4 py-2.5 shadow-sm"
               : "space-y-2.5"
             }`}>
               {msg.role === "user" ? (
@@ -298,21 +298,21 @@ export function ChatPanel() {
               ) : (
                 <>
                   {msg.content ? (
-                    <div className="bg-white rounded-2xl rounded-tl-sm px-4 py-3 shadow-[0_1px_3px_rgba(0,0,0,0.06)] border border-gray-100/80">
-                      <div className="text-[13px] prose-chat max-w-none text-gray-700 leading-relaxed">
+                    <div className="bg-white/80 rounded-2xl rounded-tl-sm px-4 py-3 shadow-[0_1px_3px_rgba(0,0,0,0.06)] border border-orange-100/80">
+                      <div className="text-[13px] prose-chat max-w-none text-stone-700 leading-relaxed">
                         <MarkdownBlock content={msg.content} />
                       </div>
                     </div>
                   ) : (
                     isLoading && i === messages.length - 1 && (
-                      <div className="bg-white rounded-2xl rounded-tl-sm px-4 py-3 shadow-[0_1px_3px_rgba(0,0,0,0.06)] border border-gray-100/80">
+                      <div className="bg-white/80 rounded-2xl rounded-tl-sm px-4 py-3 shadow-[0_1px_3px_rgba(0,0,0,0.06)] border border-orange-100/80">
                         <div className="flex items-center gap-2">
                           <div className="flex gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-bounce" style={{ animationDelay: "0ms" }} />
-                            <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-bounce" style={{ animationDelay: "150ms" }} />
-                            <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-bounce" style={{ animationDelay: "300ms" }} />
+                            <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-bounce" style={{ animationDelay: "0ms" }} />
+                            <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-bounce" style={{ animationDelay: "150ms" }} />
+                            <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-bounce" style={{ animationDelay: "300ms" }} />
                           </div>
-                          <span className="text-[12px] text-gray-400">{currentStep}</span>
+                          <span className="text-[12px] text-stone-400">{currentStep}</span>
                         </div>
                       </div>
                     )
@@ -325,7 +325,7 @@ export function ChatPanel() {
                           key={s.id}
                           onClick={() => handleSend(s.action || s.title)}
                           disabled={isLoading}
-                          className="text-[12px] px-3 py-1.5 rounded-lg bg-white text-gray-600 border border-gray-200 hover:border-indigo-300 hover:text-indigo-600 hover:bg-indigo-50/50 transition-all shadow-sm disabled:opacity-50"
+                          className="text-[12px] px-3 py-1.5 rounded-lg bg-white/80 text-stone-600 border border-orange-100 hover:border-orange-300 hover:text-orange-600 hover:bg-orange-50/50 transition-all shadow-sm disabled:opacity-50"
                         >
                           <span className="mr-1">{s.emoji}</span>{s.title}
                         </button>
@@ -341,7 +341,7 @@ export function ChatPanel() {
       </div>
 
       {/* Input */}
-      <form onSubmit={handleSubmit} className="flex-shrink-0 bg-white border-t border-gray-100 px-5 py-3">
+      <form onSubmit={handleSubmit} className="flex-shrink-0 bg-white/80 border-t border-orange-100 px-5 py-3">
         <div className="flex gap-2.5 items-end max-w-2xl mx-auto">
           <div className="flex-1 relative">
             <textarea
@@ -358,7 +358,7 @@ export function ChatPanel() {
               placeholder={t("ui.chat.placeholder")}
               disabled={isLoading}
               rows={1}
-              className="w-full resize-none rounded-xl border border-gray-200 pl-4 pr-4 py-2.5 text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-300 disabled:opacity-50 bg-gray-50/50 placeholder:text-gray-400 transition-all"
+              className="w-full resize-none rounded-xl border border-orange-100 pl-4 pr-4 py-2.5 text-[13px] focus:outline-none focus:ring-2 focus:ring-orange-200 focus:border-orange-300 disabled:opacity-50 bg-cream-50/80/50 placeholder:text-stone-400 transition-all"
             />
           </div>
           {isLoading ? (
@@ -367,13 +367,13 @@ export function ChatPanel() {
               onClick={handleStop}
               className="h-9 w-9 rounded-xl bg-red-500 text-white flex items-center justify-center hover:bg-red-600 transition-colors flex-shrink-0 shadow-sm"
             >
-              <span className="w-2.5 h-2.5 bg-white rounded-[2px]" />
+              <span className="w-2.5 h-2.5 bg-white/80 rounded-[2px]" />
             </button>
           ) : (
             <button
               type="submit"
               disabled={!input.trim()}
-              className="h-9 w-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center hover:bg-indigo-700 transition-colors disabled:opacity-30 flex-shrink-0 shadow-sm"
+              className="h-9 w-9 rounded-xl bg-orange-600 text-white flex items-center justify-center hover:bg-orange-700 transition-colors disabled:opacity-30 flex-shrink-0 shadow-sm"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 12h14M12 5l7 7-7 7" />

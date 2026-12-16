@@ -13,7 +13,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   // mount if the user has chosen a different locale.
   return (
     <html lang="en">
-      <body className="bg-gray-50 text-gray-900 antialiased">
+      <body className="antialiased">
         <I18nProvider>{children}</I18nProvider>
       </body>
     </html>

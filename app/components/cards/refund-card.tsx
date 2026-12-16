@@ -25,7 +25,7 @@ export function RefundCard({ order }: { order: Order }) {
   ];
 
   return (
-    <div className="bg-white rounded-xl border border-orange-200 shadow-sm overflow-hidden max-w-sm">
+    <div className="bg-white/80 rounded-xl border border-orange-200 shadow-sm overflow-hidden max-w-sm">
       <div className="px-4 py-3 bg-orange-50 border-b border-orange-100">
         <div className="flex items-center gap-2">
           <span className="text-orange-500 text-lg">💰</span>
@@ -36,21 +36,21 @@ export function RefundCard({ order }: { order: Order }) {
       <div className="px-4 py-3 space-y-3">
         <div className="space-y-1 text-sm">
           <div className="flex justify-between">
-            <span className="text-gray-500">{t("ui.card.refund.orderId")}</span>
-            <span className="font-mono text-gray-700">{order.orderId}</span>
+            <span className="text-stone-500">{t("ui.card.refund.orderId")}</span>
+            <span className="font-mono text-stone-700">{order.orderId}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-gray-500">{t("ui.card.refund.product")}</span>
-            <span className="text-gray-700">{order.items.map(i => i.name).join(sep)}</span>
+            <span className="text-stone-500">{t("ui.card.refund.product")}</span>
+            <span className="text-stone-700">{order.items.map(i => i.name).join(sep)}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-gray-500">{t("ui.card.refund.amount")}</span>
+            <span className="text-stone-500">{t("ui.card.refund.amount")}</span>
             <span className="font-semibold text-orange-600">¥{order.refundAmount || order.totalAmount}</span>
           </div>
           {order.refundReason && (
             <div className="flex justify-between">
-              <span className="text-gray-500">{t("ui.card.refund.reason")}</span>
-              <span className="text-gray-700">{order.refundReason}</span>
+              <span className="text-stone-500">{t("ui.card.refund.reason")}</span>
+              <span className="text-stone-700">{order.refundReason}</span>
             </div>
           )}
         </div>
@@ -59,13 +59,13 @@ export function RefundCard({ order }: { order: Order }) {
           {steps.map((step, i) => (
             <div key={step.label} className="flex items-center gap-1">
               <div className={`w-5 h-5 rounded-full flex items-center justify-center text-xs ${
-                step.done ? "bg-orange-500 text-white" : "bg-gray-200 text-gray-400"
+                step.done ? "bg-orange-500 text-white" : "bg-cream-200 text-stone-400"
               }`}>
                 {step.done ? "✓" : i + 1}
               </div>
-              <span className={`text-xs ${step.done ? "text-orange-700" : "text-gray-400"}`}>{step.label}</span>
+              <span className={`text-xs ${step.done ? "text-orange-700" : "text-stone-400"}`}>{step.label}</span>
               {i < steps.length - 1 && (
-                <div className={`w-6 h-0.5 mx-1 ${step.done ? "bg-orange-300" : "bg-gray-200"}`} />
+                <div className={`w-6 h-0.5 mx-1 ${step.done ? "bg-orange-300" : "bg-cream-200"}`} />
               )}
             </div>
           ))}
