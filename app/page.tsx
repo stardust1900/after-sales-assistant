@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import { ChatPanel } from "./components/chat-panel";
 import { ManagePanel } from "./components/manage-panel";
-import { DeployButtons } from "./components/deploy-buttons";
 import { useT } from "../lib/i18n";
 
 interface HealthStatus {
@@ -99,11 +98,6 @@ export default function Home() {
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <DeployButtons
-            templateSlug="after-sales-assistant"
-            githubUrl="https://github.com/edgeone-pages-test/after-sales-assistant"
-            lang={locale}
-          />
           <button
             onClick={() => setShowResetModal(true)}
             disabled={isResetting}
